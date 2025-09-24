@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+# React Frontend Template (Vite + Deno)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a personal frontend template for building React applications with a Deno backend. It's configured to use Vite for a fast development experience.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+*   **Frontend:**
+    *   [React](https://react.dev/)
+    *   [TypeScript](https://www.typescriptlang.org/)
+    *   [Vite](https://vitejs.dev/)
+*   **Backend:**
+    *   [Deno](https://deno.land/)
+    *   [Oak](https://oakserver.github.io/oak/) (A middleware framework for Deno)
+*   **Linting:**
+    *   [ESLint](https://eslint.org/)
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
 
-## Expanding the ESLint configuration
+Make sure you have [Deno](https://deno.land/manual/getting_started/installation) installed on your system.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Installation & Running the Development Server
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1.  Clone the repository:
+    ```bash
+    git clone <repository-url>
+    ```
+2.  Navigate to the project directory:
+    ```bash
+    cd web-frontend
+    ```
+3.  Start the development server:
+    ```bash
+    deno task dev
+    ```
+    This will start the Vite development server on `http://localhost:3000` and the Deno API server on `http://localhost:8000`. The Vite server is configured to proxy API requests to the Deno server.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Available Scripts
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+This template uses Deno's task runner for scripts.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+*   `deno task dev`: Starts the Vite and Deno servers in development mode with hot-reloading.
+*   `deno task build`: Builds the React application for production.
+*   `deno task server:start`: Starts the Deno API server with a file watcher.
+*   `deno task serve`: Builds the application and then starts the production server.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## API
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+A simple Deno API server is included in the `api` directory. It uses Oak to create a few example endpoints that serve data from a JSON file.
+
+*   `GET /api/dinosaurs`: Returns a list of all dinosaurs.
+*   `GET /api/dinosaurs/:dinosaur`: Returns a specific dinosaur by name.
